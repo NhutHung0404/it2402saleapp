@@ -22,9 +22,12 @@ class ProductView(ModelView):
     }
 
 
-    class StasView(BaseView):
-        def index(self):
-            return self.render()
+
+class StasView(BaseView):
+    @expose('/')
+    def index(self):
+        return self.render('admin/stats.html')
 
 admin.add_view(ModelView(Category, db.session))
 admin.add_view(ModelView(Product, db.session))
+admin.add_view(StasView(name='Thống kê'))

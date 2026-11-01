@@ -1,5 +1,5 @@
 from itertools import product
-
+import math
 from flask import render_template, request
 
 from eapp import app, dao
@@ -7,9 +7,13 @@ from eapp import app, dao
 
 @app.route('/')
 def index():
-    products = dao.load_products()
+    products = dao.load_products(kw=request.args.get('kw'),
+                                 cate_id=request.args.get('category_id'),
+                                 page=int(request.args.get('page',1)))
 
-    return render_template('index.html', products=products)
+    page_size = app.config['PAGE_SIZE']
+
+    return render_template('index.html', products=products, page=math.ceil(dao.count_products()/page_size))
 
 @app.route('/login')
 def login_view():
