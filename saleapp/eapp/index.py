@@ -1,7 +1,7 @@
+
 from itertools import product
 import math
-from flask import render_template, request
-
+from flask import render_template, request, redirect
 from eapp import app, dao
 
 
@@ -18,6 +18,15 @@ def index():
 @app.route('/login')
 def login_view():
     return render_template('login.html')
+
+@app.route('/login', methods=['post'])
+def login_process():
+    username = request.form.get('username')
+    password = request.form.get('password')
+
+    u = dao.authenticate(username, password)
+
+    return redirect('/')
 
 @app.route('/register')
 def register_view():
